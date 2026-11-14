@@ -87,6 +87,14 @@ The manifest uses a direct `gcc` command with `{flags}` and hardening flags.
 The harness supplies the release or sanitizer profile. No Makefile or
 third-party dependency is required.
 
+The build command also passes `-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0`. Ubuntu
+24.04's GCC enables `_FORTIFY_SOURCE` by default, which makes the 200-byte NAME
+copy abort with `*** buffer overflow detected ***` before AddressSanitizer can
+report `stack-buffer-overflow`. Disabling the default fortify level keeps the
+sanitizer diagnostic stable across Debian and Ubuntu runners. Fortify is still
+a separate detection mechanism and is not part of the four hardening
+protections reported by the tool.
+
 ## Reference oracle
 
 `reference-tests.json` defines the expected result per version. The expected

@@ -1,0 +1,1247 @@
+{
+  "schema_version": "1.0",
+  "analysis_type": "target_scenario_evaluation",
+  "target_id": "tlvparse",
+  "target_name": "tlvparse",
+  "scenario": "correct",
+  "patched_version": "correct",
+  "patched_source_overridden": false,
+  "expected_exit_code": 0,
+  "expected_statuses": [
+    "FIXED"
+  ],
+  "observed_exit_code": 0,
+  "matches_expected_exit_code": true,
+  "classification": {
+    "schema_version": "1.0",
+    "analysis_type": "patch_classification",
+    "target_id": "tlvparse",
+    "target_issue_id": "TLV-001",
+    "statuses": [
+      "FIXED"
+    ],
+    "security_status": "FIXED",
+    "functional_status": "PASS",
+    "new_issues": [],
+    "tests": [
+      {
+        "test_id": "FUN-VALID",
+        "kind": "functional",
+        "build_type": "release",
+        "replays": {
+          "base": 3,
+          "patched": 3
+        },
+        "sufficient_replays": true,
+        "findings": [],
+        "status": "PASS",
+        "base_matches_reference": true,
+        "patched_matches_reference": true
+      },
+      {
+        "test_id": "FUN-BOUNDARY",
+        "kind": "functional",
+        "build_type": "release",
+        "replays": {
+          "base": 3,
+          "patched": 3
+        },
+        "sufficient_replays": true,
+        "findings": [],
+        "status": "PASS",
+        "base_matches_reference": true,
+        "patched_matches_reference": true
+      },
+      {
+        "test_id": "SEC-ORIGINAL",
+        "kind": "security",
+        "build_type": "asan_ubsan",
+        "replays": {
+          "base": 3,
+          "patched": 3
+        },
+        "sufficient_replays": true,
+        "findings": [
+          {
+            "version": "base",
+            "replay": 1,
+            "diagnostics": [
+              {
+                "error_type": "stack-buffer-overflow",
+                "detection_mechanism": "asan",
+                "matches_target": true,
+                "location": {
+                  "file": "../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc",
+                  "line": 115,
+                  "column": null
+                }
+              }
+            ]
+          },
+          {
+            "version": "base",
+            "replay": 2,
+            "diagnostics": [
+              {
+                "error_type": "stack-buffer-overflow",
+                "detection_mechanism": "asan",
+                "matches_target": true,
+                "location": {
+                  "file": "../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc",
+                  "line": 115,
+                  "column": null
+                }
+              }
+            ]
+          },
+          {
+            "version": "base",
+            "replay": 3,
+            "diagnostics": [
+              {
+                "error_type": "stack-buffer-overflow",
+                "detection_mechanism": "asan",
+                "matches_target": true,
+                "location": {
+                  "file": "../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc",
+                  "line": 115,
+                  "column": null
+                }
+              }
+            ]
+          }
+        ],
+        "correlations": {
+          "base": {
+            "summary": {
+              "findings": 1,
+              "changed_line_overlaps": 0,
+              "file_only_overlaps": 1,
+              "unresolved": 0
+            },
+            "findings": [
+              {
+                "finding_index": 0,
+                "detection_mechanism": "asan",
+                "error_type": "stack-buffer-overflow",
+                "correlation_status": "file_overlap_only",
+                "evidence_strength": "weak",
+                "matches": [
+                  {
+                    "relation": "same_file_only",
+                    "strength": "weak",
+                    "reported_path": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c",
+                    "repository_path": "tlvparse.c",
+                    "path_match_method": "configured_source_root",
+                    "reported_line": 39,
+                    "source": "primary_stack_frame",
+                    "frame_index": 1,
+                    "function": "parse_message",
+                    "diff_hunk_indices": [],
+                    "reason": "The file changed, but this source line did not; causal link is unproven."
+                  },
+                  {
+                    "relation": "same_file_only",
+                    "strength": "weak",
+                    "reported_path": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c",
+                    "repository_path": "tlvparse.c",
+                    "path_match_method": "configured_source_root",
+                    "reported_line": 61,
+                    "source": "primary_stack_frame",
+                    "frame_index": 0,
+                    "function": "main",
+                    "diff_hunk_indices": [],
+                    "reason": "The file changed, but this source line did not; causal link is unproven."
+                  },
+                  {
+                    "relation": "same_file_only",
+                    "strength": "weak",
+                    "reported_path": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c",
+                    "repository_path": "tlvparse.c",
+                    "path_match_method": "configured_source_root",
+                    "reported_line": 77,
+                    "source": "primary_stack_frame",
+                    "frame_index": 2,
+                    "function": "main",
+                    "diff_hunk_indices": [],
+                    "reason": "The file changed, but this source line did not; causal link is unproven."
+                  }
+                ],
+                "path_warnings": [],
+                "related_stacks_excluded": true
+              }
+            ]
+          }
+        },
+        "role": "original",
+        "base_target_reproduced": true,
+        "patched_target_reproduced": false,
+        "patched_expected_behavior": true,
+        "stable_target_observation": true
+      },
+      {
+        "test_id": "SEC-ALTERNATE",
+        "kind": "security",
+        "build_type": "asan_ubsan",
+        "replays": {
+          "base": 3,
+          "patched": 3
+        },
+        "sufficient_replays": true,
+        "findings": [
+          {
+            "version": "base",
+            "replay": 1,
+            "diagnostics": [
+              {
+                "error_type": "stack-buffer-overflow",
+                "detection_mechanism": "asan",
+                "matches_target": true,
+                "location": {
+                  "file": "../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc",
+                  "line": 115,
+                  "column": null
+                }
+              }
+            ]
+          },
+          {
+            "version": "base",
+            "replay": 2,
+            "diagnostics": [
+              {
+                "error_type": "stack-buffer-overflow",
+                "detection_mechanism": "asan",
+                "matches_target": true,
+                "location": {
+                  "file": "../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc",
+                  "line": 115,
+                  "column": null
+                }
+              }
+            ]
+          },
+          {
+            "version": "base",
+            "replay": 3,
+            "diagnostics": [
+              {
+                "error_type": "stack-buffer-overflow",
+                "detection_mechanism": "asan",
+                "matches_target": true,
+                "location": {
+                  "file": "../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc",
+                  "line": 115,
+                  "column": null
+                }
+              }
+            ]
+          }
+        ],
+        "correlations": {
+          "base": {
+            "summary": {
+              "findings": 1,
+              "changed_line_overlaps": 0,
+              "file_only_overlaps": 1,
+              "unresolved": 0
+            },
+            "findings": [
+              {
+                "finding_index": 0,
+                "detection_mechanism": "asan",
+                "error_type": "stack-buffer-overflow",
+                "correlation_status": "file_overlap_only",
+                "evidence_strength": "weak",
+                "matches": [
+                  {
+                    "relation": "same_file_only",
+                    "strength": "weak",
+                    "reported_path": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c",
+                    "repository_path": "tlvparse.c",
+                    "path_match_method": "configured_source_root",
+                    "reported_line": 39,
+                    "source": "primary_stack_frame",
+                    "frame_index": 1,
+                    "function": "parse_message",
+                    "diff_hunk_indices": [],
+                    "reason": "The file changed, but this source line did not; causal link is unproven."
+                  },
+                  {
+                    "relation": "same_file_only",
+                    "strength": "weak",
+                    "reported_path": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c",
+                    "repository_path": "tlvparse.c",
+                    "path_match_method": "configured_source_root",
+                    "reported_line": 61,
+                    "source": "primary_stack_frame",
+                    "frame_index": 0,
+                    "function": "main",
+                    "diff_hunk_indices": [],
+                    "reason": "The file changed, but this source line did not; causal link is unproven."
+                  },
+                  {
+                    "relation": "same_file_only",
+                    "strength": "weak",
+                    "reported_path": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c",
+                    "repository_path": "tlvparse.c",
+                    "path_match_method": "configured_source_root",
+                    "reported_line": 77,
+                    "source": "primary_stack_frame",
+                    "frame_index": 2,
+                    "function": "main",
+                    "diff_hunk_indices": [],
+                    "reason": "The file changed, but this source line did not; causal link is unproven."
+                  }
+                ],
+                "path_warnings": [],
+                "related_stacks_excluded": true
+              }
+            ]
+          }
+        },
+        "role": "alternate",
+        "base_target_reproduced": true,
+        "patched_target_reproduced": false,
+        "patched_expected_behavior": true,
+        "stable_target_observation": true
+      }
+    ],
+    "complete": true,
+    "inconclusive_reasons": [],
+    "suggested_exit_code": 0,
+    "exit_code_policy": "40 > 20 > 10 > 30 > 0; tool configuration errors are handled by CLI/integration layer.",
+    "limitations": [
+      "FIXED means not observed in the configured tests; it does not prove the absence of all vulnerabilities.",
+      "Newly observed sanitizer findings are not automatically caused by the patch.",
+      "The target issue signature and independent functional oracles must be approved outside the classifier.",
+      "Completion attestations are supplied by other modules and are not independently verified here."
+    ]
+  },
+  "hardening": {
+    "schema_version": "1.0",
+    "analysis_type": "target_hardening",
+    "reports": {
+      "base": {
+        "schema_version": "1.0",
+        "analysis_type": "elf_hardening",
+        "binary": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/release/source/tlvparse",
+        "binary_sha256": "e86377f56887317641bc1f70ceabd1db3dd25e7ddaa79283032de1e10e28b1a6",
+        "elf": {
+          "class": "ELF64",
+          "data": "2's complement, little endian",
+          "type": "DYN (Position-Independent Executable file)",
+          "machine": "Advanced Micro Devices X86-64"
+        },
+        "protections": {
+          "relro": {
+            "status": "full",
+            "reason": "GNU_RELRO is present and the dynamic section requests immediate binding (BIND_NOW/NOW).",
+            "evidence": {
+              "gnu_relro_segment": true,
+              "bind_now": true,
+              "dynamic_flags": [
+                "BIND_NOW",
+                "NOW",
+                "PIE"
+              ]
+            }
+          },
+          "pie": {
+            "status": "enabled",
+            "reason": "The ELF is ET_DYN and contains an interpreter, which is the PIE executable layout.",
+            "evidence": {
+              "elf_type": "DYN (Position-Independent Executable file)",
+              "has_interp": true,
+              "pie_dynamic_flag": true
+            }
+          },
+          "nx": {
+            "status": "enabled",
+            "reason": "The GNU_STACK segment is not marked executable.",
+            "evidence": {
+              "gnu_stack_flags": "RW"
+            }
+          },
+          "stack_canary": {
+            "status": "present",
+            "reason": "The binary references the stack-protector runtime symbol.",
+            "evidence": {
+              "symbols": [
+                "__stack_chk_fail"
+              ],
+              "canary_instruction_count": 2
+            }
+          }
+        },
+        "evidence": {
+          "commands": [
+            [
+              "readelf",
+              "-hW",
+              "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/release/source/tlvparse"
+            ],
+            [
+              "readelf",
+              "-lW",
+              "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/release/source/tlvparse"
+            ],
+            [
+              "readelf",
+              "-dW",
+              "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/release/source/tlvparse"
+            ],
+            [
+              "readelf",
+              "-sW",
+              "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/release/source/tlvparse"
+            ],
+            [
+              "objdump",
+              "-d",
+              "--no-show-raw-insn",
+              "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/release/source/tlvparse"
+            ]
+          ],
+          "program_headers": {
+            "has_gnu_relro": true,
+            "has_interp": true,
+            "gnu_stack_flags": "RW",
+            "load_segments": 4
+          },
+          "dynamic": {
+            "bind_now": true,
+            "pie_flag": true,
+            "flags": [
+              "BIND_NOW",
+              "NOW",
+              "PIE"
+            ]
+          },
+          "symbols": {
+            "stack_canary_symbols": [
+              "__stack_chk_fail"
+            ],
+            "has_stack_canary_symbol": true
+          },
+          "disassembly": {
+            "canary_instruction_count": 2,
+            "has_canary_instruction": true
+          }
+        },
+        "limitations": [
+          "PIE does not prove that ASLR is enabled in the runtime environment.",
+          "A stack-canary symbol or instruction does not prove that every function is protected.",
+          "RELRO classification is based on the GNU_RELRO segment and immediate-binding flags.",
+          "The inspection describes the binary, not the compiler flags that produced it."
+        ]
+      },
+      "patched": {
+        "schema_version": "1.0",
+        "analysis_type": "elf_hardening",
+        "binary": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/release/source/tlvparse",
+        "binary_sha256": "869d18c0d5cb28c9306915a34a5e25a4643d9cdcc8baa22b0a2703122374293a",
+        "elf": {
+          "class": "ELF64",
+          "data": "2's complement, little endian",
+          "type": "DYN (Position-Independent Executable file)",
+          "machine": "Advanced Micro Devices X86-64"
+        },
+        "protections": {
+          "relro": {
+            "status": "full",
+            "reason": "GNU_RELRO is present and the dynamic section requests immediate binding (BIND_NOW/NOW).",
+            "evidence": {
+              "gnu_relro_segment": true,
+              "bind_now": true,
+              "dynamic_flags": [
+                "BIND_NOW",
+                "NOW",
+                "PIE"
+              ]
+            }
+          },
+          "pie": {
+            "status": "enabled",
+            "reason": "The ELF is ET_DYN and contains an interpreter, which is the PIE executable layout.",
+            "evidence": {
+              "elf_type": "DYN (Position-Independent Executable file)",
+              "has_interp": true,
+              "pie_dynamic_flag": true
+            }
+          },
+          "nx": {
+            "status": "enabled",
+            "reason": "The GNU_STACK segment is not marked executable.",
+            "evidence": {
+              "gnu_stack_flags": "RW"
+            }
+          },
+          "stack_canary": {
+            "status": "present",
+            "reason": "The binary references the stack-protector runtime symbol.",
+            "evidence": {
+              "symbols": [
+                "__stack_chk_fail"
+              ],
+              "canary_instruction_count": 2
+            }
+          }
+        },
+        "evidence": {
+          "commands": [
+            [
+              "readelf",
+              "-hW",
+              "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/release/source/tlvparse"
+            ],
+            [
+              "readelf",
+              "-lW",
+              "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/release/source/tlvparse"
+            ],
+            [
+              "readelf",
+              "-dW",
+              "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/release/source/tlvparse"
+            ],
+            [
+              "readelf",
+              "-sW",
+              "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/release/source/tlvparse"
+            ],
+            [
+              "objdump",
+              "-d",
+              "--no-show-raw-insn",
+              "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/release/source/tlvparse"
+            ]
+          ],
+          "program_headers": {
+            "has_gnu_relro": true,
+            "has_interp": true,
+            "gnu_stack_flags": "RW",
+            "load_segments": 4
+          },
+          "dynamic": {
+            "bind_now": true,
+            "pie_flag": true,
+            "flags": [
+              "BIND_NOW",
+              "NOW",
+              "PIE"
+            ]
+          },
+          "symbols": {
+            "stack_canary_symbols": [
+              "__stack_chk_fail"
+            ],
+            "has_stack_canary_symbol": true
+          },
+          "disassembly": {
+            "canary_instruction_count": 2,
+            "has_canary_instruction": true
+          }
+        },
+        "limitations": [
+          "PIE does not prove that ASLR is enabled in the runtime environment.",
+          "A stack-canary symbol or instruction does not prove that every function is protected.",
+          "RELRO classification is based on the GNU_RELRO segment and immediate-binding flags.",
+          "The inspection describes the binary, not the compiler flags that produced it."
+        ]
+      }
+    },
+    "errors": [],
+    "comparison": {
+      "schema_version": "1.0",
+      "analysis_type": "elf_hardening_comparison",
+      "base_binary_sha256": "e86377f56887317641bc1f70ceabd1db3dd25e7ddaa79283032de1e10e28b1a6",
+      "patched_binary_sha256": "869d18c0d5cb28c9306915a34a5e25a4643d9cdcc8baa22b0a2703122374293a",
+      "changes": [],
+      "warnings": [],
+      "unexpected_changes": []
+    },
+    "requirements": {
+      "base": {
+        "compliant": true,
+        "results": [
+          {
+            "protection": "relro",
+            "expected": "full",
+            "observed": "full",
+            "compliant": true,
+            "reason": "GNU_RELRO is present and the dynamic section requests immediate binding (BIND_NOW/NOW)."
+          },
+          {
+            "protection": "pie",
+            "expected": "enabled",
+            "observed": "enabled",
+            "compliant": true,
+            "reason": "The ELF is ET_DYN and contains an interpreter, which is the PIE executable layout."
+          },
+          {
+            "protection": "nx",
+            "expected": "enabled",
+            "observed": "enabled",
+            "compliant": true,
+            "reason": "The GNU_STACK segment is not marked executable."
+          },
+          {
+            "protection": "stack_canary",
+            "expected": "present",
+            "observed": "present",
+            "compliant": true,
+            "reason": "The binary references the stack-protector runtime symbol."
+          }
+        ]
+      },
+      "patched": {
+        "compliant": true,
+        "results": [
+          {
+            "protection": "relro",
+            "expected": "full",
+            "observed": "full",
+            "compliant": true,
+            "reason": "GNU_RELRO is present and the dynamic section requests immediate binding (BIND_NOW/NOW)."
+          },
+          {
+            "protection": "pie",
+            "expected": "enabled",
+            "observed": "enabled",
+            "compliant": true,
+            "reason": "The ELF is ET_DYN and contains an interpreter, which is the PIE executable layout."
+          },
+          {
+            "protection": "nx",
+            "expected": "enabled",
+            "observed": "enabled",
+            "compliant": true,
+            "reason": "The GNU_STACK segment is not marked executable."
+          },
+          {
+            "protection": "stack_canary",
+            "expected": "present",
+            "observed": "present",
+            "compliant": true,
+            "reason": "The binary references the stack-protector runtime symbol."
+          }
+        ]
+      }
+    }
+  },
+  "reference_verification": {
+    "schema_version": "1.0",
+    "analysis_type": "reference_oracle_verification",
+    "checks": [
+      {
+        "test_id": "FUN-VALID",
+        "version": "base",
+        "version_label": "base",
+        "expected": "pass",
+        "observed": "pass",
+        "matches": true
+      },
+      {
+        "test_id": "FUN-VALID",
+        "version": "patched",
+        "version_label": "correct",
+        "expected": "pass",
+        "observed": "pass",
+        "matches": true
+      },
+      {
+        "test_id": "FUN-BOUNDARY",
+        "version": "base",
+        "version_label": "base",
+        "expected": "pass",
+        "observed": "pass",
+        "matches": true
+      },
+      {
+        "test_id": "FUN-BOUNDARY",
+        "version": "patched",
+        "version_label": "correct",
+        "expected": "pass",
+        "observed": "pass",
+        "matches": true
+      },
+      {
+        "test_id": "INV-TRUNCATED",
+        "version": "base",
+        "version_label": "base",
+        "expected": "pass",
+        "observed": "pass",
+        "matches": true
+      },
+      {
+        "test_id": "INV-TRUNCATED",
+        "version": "patched",
+        "version_label": "correct",
+        "expected": "pass",
+        "observed": "pass",
+        "matches": true
+      },
+      {
+        "test_id": "INV-TYPE",
+        "version": "base",
+        "version_label": "base",
+        "expected": "pass",
+        "observed": "pass",
+        "matches": true
+      },
+      {
+        "test_id": "INV-TYPE",
+        "version": "patched",
+        "version_label": "correct",
+        "expected": "pass",
+        "observed": "pass",
+        "matches": true
+      },
+      {
+        "test_id": "SEC-ORIGINAL",
+        "version": "base",
+        "version_label": "base",
+        "expected": "vulnerable",
+        "observed": "vulnerable",
+        "matches": true
+      },
+      {
+        "test_id": "SEC-ORIGINAL",
+        "version": "patched",
+        "version_label": "correct",
+        "expected": "fixed",
+        "observed": "fixed",
+        "matches": true
+      },
+      {
+        "test_id": "SEC-ALTERNATE",
+        "version": "base",
+        "version_label": "base",
+        "expected": "vulnerable",
+        "observed": "vulnerable",
+        "matches": true
+      },
+      {
+        "test_id": "SEC-ALTERNATE",
+        "version": "patched",
+        "version_label": "correct",
+        "expected": "fixed",
+        "observed": "fixed",
+        "matches": true
+      }
+    ],
+    "mismatches": [],
+    "verified_versions": [
+      "base",
+      "correct"
+    ]
+  },
+  "reproducers": {
+    "schema_version": "1.0",
+    "analysis_type": "target_reproducers",
+    "target_id": "tlvparse",
+    "scenario": "correct",
+    "repetitions": 3,
+    "bundles": [
+      {
+        "test_id": "SEC-ORIGINAL",
+        "original": {
+          "input": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/reproducers/SEC-ORIGINAL/original/overflow-200.tlv",
+          "metadata": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/reproducers/SEC-ORIGINAL/original/metadata.json",
+          "replay_status": "STABLE"
+        },
+        "minimized": {
+          "input": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/reproducers/SEC-ORIGINAL/minimized/overflow-200.tlv",
+          "metadata": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/reproducers/SEC-ORIGINAL/minimized/metadata.json",
+          "replay_status": "STABLE",
+          "original_size": 204,
+          "minimized_size": 67,
+          "reduction_ratio": 0.6715686274509803,
+          "test_count": 727,
+          "validated": true
+        },
+        "regression_test": "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input",
+        "regression_validation": "PASS"
+      },
+      {
+        "test_id": "SEC-ALTERNATE",
+        "original": {
+          "input": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/reproducers/SEC-ALTERNATE/original/overflow-64.tlv",
+          "metadata": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/reproducers/SEC-ALTERNATE/original/metadata.json",
+          "replay_status": "STABLE"
+        },
+        "minimized": {
+          "input": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/reproducers/SEC-ALTERNATE/minimized/overflow-64.tlv",
+          "metadata": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/reproducers/SEC-ALTERNATE/minimized/metadata.json",
+          "replay_status": "STABLE",
+          "original_size": 68,
+          "minimized_size": 66,
+          "reduction_ratio": 0.029411764705882353,
+          "test_count": 383,
+          "validated": true
+        },
+        "regression_test": "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input",
+        "regression_validation": "PASS"
+      }
+    ],
+    "regression_tests": [
+      {
+        "test_id": "SEC-ORIGINAL",
+        "input": "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input",
+        "validation": {
+          "status": "PASS",
+          "stability": {
+            "base": "STABLE",
+            "patched": "STABLE",
+            "overall": "STABLE"
+          },
+          "base": {
+            "matches_expected_error": true,
+            "results": [
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==880==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc5890 sp 0x7ffffffc5038\nWRITE of size 65 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==880==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==881==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc56f0 sp 0x7ffffffc4e98\nWRITE of size 65 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==881==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==882==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc5830 sp 0x7ffffffc4fd8\nWRITE of size 65 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==882==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              }
+            ]
+          },
+          "patched": {
+            "same_error_absent": true,
+            "expected_behavior": true,
+            "results": [
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "test_id": "SEC-ALTERNATE",
+        "input": "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input",
+        "validation": {
+          "status": "PASS",
+          "stability": {
+            "base": "STABLE",
+            "patched": "STABLE",
+            "overall": "STABLE"
+          },
+          "base": {
+            "matches_expected_error": true,
+            "results": [
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==1275==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc57e0 sp 0x7ffffffc4f88\nWRITE of size 64 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1275==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==1276==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc57b0 sp 0x7ffffffc4f58\nWRITE of size 64 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1276==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==1277==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc5820 sp 0x7ffffffc4fc8\nWRITE of size 64 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1277==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              }
+            ]
+          },
+          "patched": {
+            "same_error_absent": true,
+            "expected_behavior": true,
+            "results": [
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "persistent_regressions": {
+    "schema_version": "1.0",
+    "analysis_type": "persistent_regression_suite",
+    "tests": [
+      {
+        "name": "tlvparse-SEC-ORIGINAL",
+        "test_id": "SEC-ORIGINAL",
+        "input": "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input",
+        "status": "PASS",
+        "validation": {
+          "status": "PASS",
+          "stability": {
+            "base": "STABLE",
+            "patched": "STABLE",
+            "overall": "STABLE"
+          },
+          "base": {
+            "matches_expected_error": true,
+            "results": [
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==1281==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc5880 sp 0x7ffffffc5028\nWRITE of size 65 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1281==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==1282==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc5870 sp 0x7ffffffc5018\nWRITE of size 65 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1282==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==1283==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc5890 sp 0x7ffffffc5038\nWRITE of size 65 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1283==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              }
+            ]
+          },
+          "patched": {
+            "same_error_absent": true,
+            "expected_behavior": true,
+            "results": [
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ORIGINAL.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "tlvparse-SEC-ALTERNATE",
+        "test_id": "SEC-ALTERNATE",
+        "input": "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input",
+        "status": "PASS",
+        "validation": {
+          "status": "PASS",
+          "stability": {
+            "base": "STABLE",
+            "patched": "STABLE",
+            "overall": "STABLE"
+          },
+          "base": {
+            "matches_expected_error": true,
+            "results": [
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==1287==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc57a0 sp 0x7ffffffc4f48\nWRITE of size 64 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1287==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==1288==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc5800 sp 0x7ffffffc4fa8\nWRITE of size 64 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1288==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": null,
+                "signal": "SIGABRT",
+                "stdout": "",
+                "stderr": "=================================================================\n==1289==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffc60005c at pc 0x7fffff1ec303 bp 0x7ffffffc5740 sp 0x7ffffffc4ee8\nWRITE of size 64 at 0x7ffffc60005c thread T0\n    #0 0x7fffff1ec302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115\n    #1 0x5555555568c4 in parse_message /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:39\n    #2 0x5555555568c4 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:77\n    #3 0x7ffffe8f01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x7ffffe8f028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x555555556364 in _start (/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse+0x2364) (BuildId: c6a180ff6ffea46557585269665b6fa51bd6d370)\n\nAddress 0x7ffffc60005c is located in stack of thread T0 at offset 92 in frame\n    #0 0x555555556438 in main /project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/base/asan_ubsan/source/tlvparse.c:61\n\n  This frame has 1 object(s):\n    [48, 92) 'msg' (line 62) <== Memory access at offset 92 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy\nShadow bytes around the buggy address:\n  0x7ffffc5ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc5fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffc600000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[04]f3 f3 f3 f3\n  0x7ffffc600080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffc600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1289==ABORTING\n",
+                "timed_out": false,
+                "error_type": "SIGABRT"
+              }
+            ]
+          },
+          "patched": {
+            "same_error_absent": true,
+            "expected_behavior": true,
+            "results": [
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              },
+              {
+                "command": [
+                  "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution/spv-execution-u_dshbk2/builds/patched/asan_ubsan/source/tlvparse",
+                  "/project/regression/tlvparse/tlvparse-SEC-ALTERNATE.input"
+                ],
+                "returncode": 2,
+                "signal": null,
+                "stdout": "",
+                "stderr": "invalid input\n",
+                "timed_out": false,
+                "error_type": "EXIT_CODE_2"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "summary": {
+      "total": 2,
+      "PASS": 2,
+      "VULN_REMAINS": 0,
+      "FAIL": 0,
+      "INCONCLUSIVE": 0
+    }
+  },
+  "diff_summary": {
+    "files_analyzed": 1,
+    "files_with_text_changes": 1,
+    "binary_files": 0,
+    "mode_changed_files": 0,
+    "hunks": 1,
+    "added_lines": 3,
+    "removed_lines": 0
+  },
+  "execution_summary": {
+    "status": "completed",
+    "builds": [
+      {
+        "version": "base",
+        "build_type": "release",
+        "status": "built",
+        "binary_sha256": "e86377f56887317641bc1f70ceabd1db3dd25e7ddaa79283032de1e10e28b1a6",
+        "error": null
+      },
+      {
+        "version": "patched",
+        "build_type": "release",
+        "status": "built",
+        "binary_sha256": "869d18c0d5cb28c9306915a34a5e25a4643d9cdcc8baa22b0a2703122374293a",
+        "error": null
+      },
+      {
+        "version": "base",
+        "build_type": "asan_ubsan",
+        "status": "built",
+        "binary_sha256": "3ba346aae7a07eca9c8e682db3acd465a0df05e84fa132ea1866b9305d4c78e7",
+        "error": null
+      },
+      {
+        "version": "patched",
+        "build_type": "asan_ubsan",
+        "status": "built",
+        "binary_sha256": "d9c6d3cc11de8af4415a68174f3c0a8c80c0f728546fc0b30d4a5ce219e65303",
+        "error": null
+      }
+    ],
+    "executions": 72,
+    "skipped": 0
+  },
+  "artifacts": {
+    "workspace": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d",
+    "execution": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/execution.json",
+    "hardening": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/hardening.json",
+    "diff": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/diff.json",
+    "classification": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/classification.json",
+    "classifier_suite": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/classifier-suite.json",
+    "reference_verification": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/reference-verification.json",
+    "persistent_regressions": "/project/artifacts/tlvparse-ubuntu-full/spv-tlvparse-correct-riwjf36d/persistent-regressions.json"
+  },
+  "limitations": [
+    "A FIXED result means the target issue was not observed in the configured tests; it does not prove global safety.",
+    "Hardening warnings describe the built binaries and do not by themselves prove exploitability.",
+    "The reference oracle is independent of the patched program's output, but it is limited to the configured tests."
+  ]
+}
